@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-urban-black: #050505;
+  --color-urban-dark: #101010;
+  --color-urban-yellow: #ffc107;
+  --color-urban-muted: #777777;
+
+  --font-urban: "Inter", sans-serif;
+
+  --shadow-urban:
+    0 25px 80px rgba(255, 193, 7, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: var(--font-urban);
+  }
+}
+
+@layer components {
+  .urban-glass {
+    @apply border border-white/10 bg-black/60 backdrop-blur-xl;
+  }
+
+  .urban-button {
+    @apply rounded-none border border-amber-400 px-6 py-3
+           font-bold tracking-widest uppercase
+           transition-all duration-300
+           hover:bg-amber-400 hover:text-black
+           hover:shadow-lg;
+  }
+
+  .urban-card {
+    @apply border border-white/10 bg-white/5
+           p-8 transition-all duration-500
+           hover:-translate-y-3 hover:border-amber-400
+           hover:shadow-urban;
+  }
+
+  .urban-label {
+    @apply text-xs font-black uppercase tracking-[0.4em]
+           text-amber-400;
+  }
+}
